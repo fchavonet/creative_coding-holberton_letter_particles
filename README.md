@@ -64,8 +64,13 @@ git clone https://github.com/fchavonet/full_stack-holberton_letter_particles.git
 
 You can also test the project online by clicking [here](https://fchavonet.github.io/full_stack-holberton_letter_particles/).
 
-![Screenshot 001](./assets/images/screenshots/desktop_page_screenshot-001.webp)
-![Screenshot 002](./assets/images/screenshots/desktop_page_screenshot-002.webp)
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/images/screenshots/desktop_page_screenshot-dark.webp">
+        <source media="(prefers-color-scheme: light)" srcset="./assets/images/screenshots/desktop_page_screenshot-light.webp">
+        <img src="./assets/images/screenshots/desktop_page_screenshot-light.webp" alt="Screenshot">
+    </picture>
+</p>
 
 ## What's Next?
 
@@ -81,4 +86,7 @@ You can also test the project online by clicking [here](https://fchavonet.github
 ## Author(s)
 
 **Fabien CHAVONET**
-- GitHub: [@fchavonet](https://github.com/fchavonet)
+- [GitHub](https://github.com/fchavonet)
+- [itch.io](https://fchavonet.itch.io/)
+- [LinkedIn](https://www.linkedin.com/in/fchavonet/)
+- [Portfolio](https://www.fchavonet.dev)

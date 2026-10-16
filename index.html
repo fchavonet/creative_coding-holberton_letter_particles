@@ -10,149 +10,136 @@
     <!-- CSS -->
     <link rel="stylesheet" href="./style.css">
 
-    <!-- Bootstrap Icons -->
+    <!-- BOOTSTRAP ICONS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Script -->
+    <!-- DAISYUI -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" type="text/css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@900&display=swap" rel="stylesheet">
+
+    <!-- SCRIPT -->
     <script src="./script.js" defer></script>
 </head>
 
-<body>
-    <!-- Text input -->
-    <input id="text-input" type="text" value="Holberton School">
+<body class="min-h-svh overflow-hidden bg-base-100 text-base-content">
+    <main class="relative min-h-svh">
+        <!-- TOP CONTAINER -->
+        <div class="fixed top-0 left-0 z-20 w-full p-4 flex flex-row justify-between items-start pointer-events-none">
+            <!-- Settings -->
+            <aside id="settings-menu" class="w-72 max-w-[calc(100vw-6rem)] max-h-[calc(100svh-5.5rem)] p-4 rounded-2xl border border-base-300 bg-base-200/85 backdrop-blur-md shadow-lg overflow-y-auto pointer-events-auto">
 
-    <!-- Settings menu-->
-    <div id="settings-menu">
-        <h2>Settings</h2>
+                <div class="flex flex-col gap-3">
+                    <!-- Text input -->
+                    <div>
+                        <label for="text-input" class="block mb-1 text-xs font-semibold">Text</label>
+                        <input id="text-input" class="input input-sm w-full bg-base-100" type="text" value="Holberton School" maxlength="80" autocomplete="off" spellcheck="false">
+                    </div>
 
-        <hr>
+                    <!-- Color -->
+                    <div>
+                        <label for="color-picker" class="block mb-1 text-xs font-semibold">Color</label>
 
-        <!-- Color picker -->
-        <label for="color-picker">
-            <div>
-                <i class="bi bi-paint-bucket"></i> Color
+                        <select id="color-picker" class="select select-sm w-full bg-base-100">
+                            <option value="red">Red</option>
+                            <option value="green">Green</option>
+                            <option value="blue">Blue</option>
+                            <option value="white">Monochrome</option>
+                            <option value="holberton" selected>Holberton</option>
+                            <option value="desert">Desert</option>
+                            <option value="forest">Forest</option>
+                            <option value="ocean">Ocean</option>
+                            <option value="rainbow">Rainbow</option>
+                        </select>
+                    </div>
+
+                    <!-- Font size -->
+                    <div>
+                        <label class="mb-1 flex justify-between items-center text-xs font-semibold" for="font-size">
+                            <span>Font size</span>
+                            <output id="font-size-value" class="font-mono opacity-70" for="font-size">200</output>
+                        </label>
+
+                        <input id="font-size" class="range range-xs w-full !rounded-full" type="range" min="100" max="200" step="10" value="200">
+                    </div>
+
+                    <!-- Particle size -->
+                    <div>
+                        <label class="mb-1 flex justify-between items-center text-xs font-semibold" for="particle-size">
+                            <span>Particle size</span>
+                            <output id="particle-size-value" class="font-mono opacity-70" for="particle-size">3</output>
+                        </label>
+
+                        <input id="particle-size" class="range range-xs w-full !rounded-full" type="range" min="3" max="9" step="1" value="3">
+                    </div>
+
+                    <!-- Gap size -->
+                    <div>
+                        <label class="mb-1 flex justify-between items-center text-xs font-semibold" for="gap-size">
+                            <span>Gap size</span>
+                            <output id="gap-size-value" class="font-mono opacity-70" for="gap-size">1</output>
+                        </label>
+
+                        <input id="gap-size" class="range range-xs w-full !rounded-full" type="range" min="0" max="6" step="1" value="1">
+                    </div>
+
+                    <!-- Mouse radius -->
+                    <div>
+                        <label class="mb-1 flex justify-between items-center text-xs font-semibold" for="mouse-radius">
+                            <span>Mouse radius</span>
+                            <output id="mouse-radius-value" class="font-mono opacity-70" for="mouse-radius">80000</output>
+                        </label>
+
+                        <input id="mouse-radius" class="range range-xs w-full !rounded-full" type="range" min="10000" max="150000" step="10000" value="80000">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Toggle mode button -->
+            <label class="swap swap-rotate pointer-events-auto cursor-pointer" title="Toggle light / dark mode">
+                <input type="checkbox" class="theme-controller" value="black" aria-label="Toggle dark mode">
+                <i class="bi bi-sun-fill swap-on" aria-hidden="true"></i>
+                <i class="bi bi-moon-stars-fill swap-off" aria-hidden="true"></i>
+            </label>
+        </div>
+
+        <!-- CANVAS -->
+        <canvas id="main-canvas" class="fixed inset-0 z-0 pointer-events-none" role="img" aria-label="Interactive text particle animation"></canvas>
+
+
+        <!-- BOTTOM CONTAINER -->
+        <div class="fixed left-0 bottom-0 z-20 w-full p-4 flex flex-row justify-between items-center pointer-events-none">
+            <!-- GitHub Link -->
+            <a class="tooltip tooltip-right pointer-events-auto" data-tip="Click to visit the GitHub repository." href="https://github.com/fchavonet/creative_coding-holberton_letter_particles" target="_blank" rel="noopener noreferrer">
+                <img src="https://img.shields.io/github/stars/fchavonet/creative_coding-holberton_letter_particles?style=social&label=GitHub%20Stars" alt="GitHub Stars">
+            </a>
+
+            <!-- Portfolio Link -->
+            <a class="link link-hover text-xs pointer-events-auto" href="https://www.fchavonet.dev" target="_blank" rel="noopener noreferrer">
+                www.fchavonet.dev
+            </a>
+        </div>
+
+        <!-- RESPONSIVE WARNING -->
+        <dialog id="responsive-warning" class="modal backdrop-blur-xl">
+            <div class="modal-box max-w-xs flex flex-col justify-center items-center gap-4 text-center rounded-xl bg-base-300">
+                <i class="bi bi-aspect-ratio text-4xl"></i>
+
+                <p class="text-lg font-semibold -mt-2">
+                    This web application is designed for larger screens.
+                </p>
+
+                <p class="text-xs">
+                    A mobile-friendly version is coming soon...
+                </p>
             </div>
-        </label>
-
-        <select id="color-picker">
-            <option value="red">Red</option>
-            <option value="green">Green</option>
-            <option value="blue">Blue</option>
-            <option value="white">White</option>
-            <option value="holberton" selected>Holberton</option>
-            <option value="desert">Desert</option>
-            <option value="forest">Forest</option>
-            <option value="ocean">Ocean</option>
-            <option value="rainbow">Rainbow</option>
-        </select>
-
-        <!-- Font size -->
-        <label for="font-size">
-            <div>
-                <i class="bi bi-file-font"></i> Font size:
-            </div>
-
-            <span id="font-size-value">150</span>
-        </label>
-
-        <input id="font-size" type="range" min="100" max="200" step="10" value="200" list="font-size-ticks">
-        <datalist id="font-size-ticks">
-            <option value="100"></option>
-            <option value="110"></option>
-            <option value="120"></option>
-            <option value="130"></option>
-            <option value="140"></option>
-            <option value="150"></option>
-            <option value="160"></option>
-            <option value="170"></option>
-            <option value="180"></option>
-            <option value="190"></option>
-            <option value="200"></option>
-        </datalist>
-
-        <!-- Particle size -->
-        <label for="particle-size">
-            <div>
-                <i class="bi bi-exclude"></i> Particle size:
-            </div>
-
-            <span id="particle-size-value">6</span>
-        </label>
-
-        <input id="particle-size" type="range" min="3" max="9" step="1" value="3" list="particle-size-ticks">
-        <datalist id="particle-size-ticks">
-            <option value="3"></option>
-            <option value="4"></option>
-            <option value="5"></option>
-            <option value="6"></option>
-            <option value="7"></option>
-            <option value="8"></option>
-            <option value="9"></option>
-        </datalist>
-
-        <!-- Gap size -->
-        <label for="gap-size">
-            <div>
-                <i class="bi bi-grid-3x3-gap-fill"></i> Gap size:
-            </div>
-
-            <span id="gap-size-value">3</span>
-        </label>
-
-        <input id="gap-size" type="range" min="0" max="6" step="1" value="1" list="gap-size-ticks">
-        <datalist id="gap-size-ticks">
-            <option value="0"></option>
-            <option value="1"></option>
-            <option value="2"></option>
-            <option value="3"></option>
-            <option value="4"></option>
-            <option value="5"></option>
-            <option value="6"></option>
-        </datalist>
-
-        <!-- Mouse radius -->
-        <label for="mouse-radius">
-            <div>
-                <i class="bi bi-circle"></i> Mouse radius:
-            </div>
-
-            <span id="mouse-radius-value">80000</span>
-        </label>
-
-        <input id="mouse-radius" type="range" min="10000" max="150000" step="10000" value="80000" list="mouse-radius-ticks">
-        <datalist id="mouse-radius-ticks">
-            <option value="10000"></option>
-            <option value="20000"></option>
-            <option value="30000"></option>
-            <option value="40000"></option>
-            <option value="50000"></option>
-            <option value="60000"></option>
-            <option value="70000"></option>
-            <option value="80000"></option>
-            <option value="90000"></option>
-            <option value="100000"></option>
-            <option value="110000"></option>
-            <option value="120000"></option>
-            <option value="130000"></option>
-            <option value="140000"></option>
-            <option value="150000"></option>
-        </datalist>
-    </div>
-
-    <!-- Github link -->
-    <a id="github-social-link" href="https://github.com/fchavonet/full_stack-holberton_letter_particles" target="_blank">
-        <img src="./assets/images/social_icon-github.webp" alt="GitHub social icon">
-    </a>
-
-    <!-- Main canvas -->
-    <canvas id="main-canvas"></canvas>
-
-    <!-- Responsive Warning -->
-    <div id="responsive-warning">
-        <i class="bi bi-exclamation-triangle-fill warning-icons"></i>
-        <p>This web application is not optimized for mobile.</p>
-        <p>Please visit it on a desktop computer for the best experience.</p>
-    </div>
+        </dialog>
+    </main>
 </body>
 
 </html>
