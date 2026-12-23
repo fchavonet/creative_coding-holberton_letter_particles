@@ -26,13 +26,14 @@ By leveraging HTML5 Canvas and JavaScript, this project demonstrates the potenti
 ## File Description
 
 
-| **FILE**     | **DESCRIPTION**                                             |
-| :----------: | ----------------------------------------------------------- |
-| `assets`     | Contains the resources required for the repository.         |
-| `index.html` | Main HTML structure for the project.                        |
-| `style.css`  | Contains all styling rules for the application.             |
-| `script.js`  | Main JavaScript file managing canvas rendering and effects. |
-| `README.md`  | The README file you are currently reading 😉.               |
+| **FILE**     | **DESCRIPTION**                                                                      |
+| :----------: | ------------------------------------------------------------------------------------ |
+| `assets`     | Contains the resources required for the repository.                                  |
+| `index.html` | Main HTML structure for the project.                                                 |
+| `style.css`  | Contains all styling rules for the application.                                      |
+| `script.js`  | Main JavaScript file managing canvas rendering and effects.                          |
+| `LICENSE`    | Defines the terms and conditions for using, modifying, and distributing the project. |
+| `README.md`  | The README file you are currently reading 😉.                                        |
 
 ## Installation & Usage
 
